@@ -4,37 +4,643 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shared Timetable - My College Mate</title>
+
+    <!-- Meta Tags for Rich Social Sharing Preview -->
+    <meta name="description" content="View and import college timetables directly with My College Mate.">
+    <meta property="og:title" content="College Timetable - My College Mate">
+    <meta property="og:description" content="View daily class schedule and import into your My College Mate app.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0A0A0C">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styling -->
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 20px; background: #0f0f11; color: #fff; text-align: center; }
-        .card { background: #1c1c1e; padding: 24px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); max-width: 450px; margin: 40px auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        h2 { font-size: 22px; margin-bottom: 8px; }
-        p { color: #8e8e93; font-size: 14px; margin-bottom: 20px; }
-        .btn { display: block; width: 100%; padding: 14px; margin-top: 12px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; box-sizing: border-box; cursor: pointer; border: none; }
-        .btn-primary { background: linear-gradient(135deg, #00E5FF, #0A84FF); color: white; }
-        .btn-secondary { background: #2c2c2e; color: #0A84FF; }
-        pre { background: #000; color: #30d158; padding: 14px; border-radius: 12px; font-size: 12px; max-height: 220px; overflow-y: auto; text-align: left; }
+        :root {
+            --bg-dark: #0A0A0C;
+            --card-bg: rgba(22, 22, 26, 0.75);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --primary-cyan: #00E5FF;
+            --primary-blue: #0A84FF;
+            --accent-gradient: linear-gradient(135deg, #00E5FF 0%, #0A84FF 100%);
+            --text-main: #FFFFFF;
+            --text-sub: rgba(235, 235, 245, 0.6);
+            --text-muted: rgba(235, 235, 245, 0.38);
+            --success: #30D158;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 50% -10%, rgba(0, 229, 255, 0.15), transparent 40%),
+                radial-gradient(circle at 100% 60%, rgba(10, 132, 255, 0.08), transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px 40px;
+        }
+
+        /* Container */
+        .app-container {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Header Branding */
+        .brand-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 4px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.25);
+            flex-shrink: 0;
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #0A0A0C;
+        }
+
+        .brand-text h1 {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+            background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-text p {
+            font-size: 12px;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary-cyan);
+            letter-spacing: 0.3px;
+        }
+
+        .live-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary-cyan);
+            box-shadow: 0 0 8px var(--primary-cyan);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        /* Hero Action Banner */
+        .hero-banner {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .hero-banner h2 {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .hero-banner p {
+            font-size: 14px;
+            color: var(--text-sub);
+            line-height: 1.5;
+            max-width: 360px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            outline: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #FFFFFF;
+            box-shadow: 0 8px 24px rgba(10, 132, 255, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 229, 255, 0.45);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #FFFFFF;
+            flex: 1;
+            padding: 13px 14px;
+            font-size: 13px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Day Switcher Tabs */
+        .day-tabs-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 4px 0;
+        }
+
+        .day-tabs-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        .day-tabs {
+            display: flex;
+            gap: 8px;
+            min-width: max-content;
+        }
+
+        .day-tab {
+            padding: 10px 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-sub);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .day-tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+        }
+
+        .day-tab.active {
+            background: var(--accent-gradient);
+            border-color: transparent;
+            color: #FFFFFF;
+            box-shadow: 0 4px 16px rgba(10, 132, 255, 0.3);
+        }
+
+        .day-tab .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .day-tab.active .badge {
+            background: rgba(0, 0, 0, 0.25);
+            color: #FFFFFF;
+        }
+
+        /* Schedule List */
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .schedule-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .schedule-card:hover {
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-1px);
+        }
+
+        .subject-strip {
+            width: 4px;
+            height: 44px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .schedule-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .schedule-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 6px;
+        }
+
+        .schedule-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .meta-item svg {
+            width: 14px;
+            height: 14px;
+            opacity: 0.7;
+        }
+
+        /* Raw JSON Collapsible Section */
+        .json-section {
+            margin-top: 12px;
+        }
+
+        .json-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            cursor: pointer;
+            color: var(--text-sub);
+            font-size: 13px;
+            font-weight: 600;
+            user-select: none;
+        }
+
+        .json-header:hover {
+            color: var(--text-main);
+        }
+
+        .json-box {
+            background: #050507;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 12px;
+            color: #30D158;
+            max-height: 220px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .json-box.show {
+            display: block;
+        }
+
+        /* States: Loader, Empty, Error */
+        .state-container {
+            text-align: center;
+            padding: 30px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .spinner {
+            width: 38px;
+            height: 38px;
+            border: 3px solid rgba(0, 229, 255, 0.15);
+            border-top-color: var(--primary-cyan);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .state-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 59, 48, 0.12);
+            border: 1px solid rgba(255, 59, 48, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FF453A;
+            margin-bottom: 4px;
+        }
+
+        .empty-icon {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-sub);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(22, 22, 26, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(48, 209, 88, 0.4);
+            color: var(--success);
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer a {
+            color: var(--text-sub);
+            text-decoration: none;
+        }
     </style>
 
-    <!-- Firebase Web SDK -->
+    <!-- Firebase Web SDK v9 (Compat mode) -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
 
-    <div class="card">
-        <h2>📅 Shared Timetable</h2>
-        <p id="status">Fetching timetable...</p>
+    <div class="app-container">
 
-        <!-- Deep link button to open app -->
-        <a id="openAppBtn" href="#" class="btn btn-primary" style="display:none;">🚀 Open in My College Mate App</a>
-        <button id="copyBtn" onclick="copyData()" class="btn btn-secondary" style="display:none;">📋 Copy Timetable JSON</button>
+        <!-- Header Branding -->
+        <header class="brand-header">
+            <div class="brand-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>My College Mate</h1>
+                    <p>Shared Timetable Viewer</p>
+                </div>
+            </div>
+            <div class="live-badge">
+                <span class="dot"></span> LIVE
+            </div>
+        </header>
 
-        <h4 style="text-align:left; margin-top:20px; color:#8e8e93;">Timetable Data Preview:</h4>
-        <pre id="jsonPreview">Loading...</pre>
+        <!-- Main Content Glass Card -->
+        <main class="glass-card">
+
+            <!-- Loading State -->
+            <div id="loadingState" class="state-container">
+                <div class="spinner"></div>
+                <p style="color: var(--text-sub); font-size: 14px; margin-top: 8px;">Fetching schedule from Firestore...</p>
+            </div>
+
+            <!-- Error / Expired State -->
+            <div id="errorState" class="state-container" style="display: none;">
+                <div class="state-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                </div>
+                <h3 id="errorTitle" style="font-size: 17px; font-weight: 700;">Timetable Not Found</h3>
+                <p id="errorDesc" style="color: var(--text-sub); font-size: 13px;">This link might be invalid or expired.</p>
+            </div>
+
+            <!-- Success Content -->
+            <div id="contentArea" style="display: none;">
+
+                <!-- Hero Action Banner -->
+                <div class="hero-banner">
+                    <h2>College Class Schedule</h2>
+                    <p>Tap below to import this full schedule directly into your app, or view the weekly timetable here.</p>
+
+                    <div class="btn-group">
+                        <a id="openAppBtn" href="#" class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                            Open in My College Mate App
+                        </a>
+
+                        <div class="btn-row">
+                            <button class="btn btn-secondary" onclick="copyLink()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                                Copy Link
+                            </button>
+                            <button class="btn btn-secondary" onclick="copyJsonData()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid rgba(255, 255, 255, 0.08); margin: 24px 0 20px;">
+
+                <!-- Schedule Section Header -->
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                    <h3 style="font-size: 15px; font-weight: 700; color: var(--text-main);">Weekly Overview</h3>
+                    <span id="subjectTotalCount" style="font-size: 12px; color: var(--text-sub); font-weight: 600;">0 Subjects</span>
+                </div>
+
+                <!-- Day Selector Tabs -->
+                <div class="day-tabs-wrapper">
+                    <div class="day-tabs" id="dayTabs">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Schedule Card List -->
+                <div class="schedule-list" id="scheduleList">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Raw JSON Accordion -->
+                <div class="json-section">
+                    <div class="json-header" onclick="toggleJsonView()">
+                        <span>Raw Timetable Payload</span>
+                        <span id="jsonArrow">▼</span>
+                    </div>
+                    <pre class="json-box" id="jsonPreview"></pre>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <strong>My College Mate</strong> • Instant Timetable Sharing</p>
+        </footer>
+
     </div>
 
+    <!-- Toast Component -->
+    <div id="toast" class="toast">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toastMsg">Action completed successfully</span>
+    </div>
+
+    <!-- JavaScript Logic -->
     <script>
-        // Your Firebase Web Config
+        // 1. Firebase Configuration
         const firebaseConfig = {
             apiKey: "AIzaSyDzd4uV-I3DYaycJ5_2b_NmNaw9GqtPNQc",
             authDomain: "my-college-mate-3b2e0.firebaseapp.com",
@@ -48,42 +654,222 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
 
+        const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+        let parsedData = null;
+        let selectedDay = getCurrentDayName();
+        let rawJsonText = "";
+
+        // Helper: Get Current Day Name
+        function getCurrentDayName() {
+            const dayIdx = new Date().getDay(); // 0 is Sunday
+            const map = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            return map[dayIdx];
+        }
+
+        // Helper: Generate Hue for Subject Color (matching Android app algorithm)
+        function stringToColor(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = ((hash << 5) - hash) + str.charCodeAt(i);
+                hash |= 0;
+            }
+            const hue = Math.abs(hash) % 360;
+            return `hsl(${hue}, 75%, 60%)`;
+        }
+
+        // Parse Query Parameter
         const urlParams = new URLSearchParams(window.location.search);
         const docId = urlParams.get('id');
 
         if (docId) {
             db.collection("shared_timetables").doc(docId).get()
                 .then((doc) => {
-                    if (doc.exists) {
-                        const rawJson = doc.data().json;
-                        const formatted = JSON.stringify(JSON.parse(rawJson), null, 2);
-                        
-                        document.getElementById('status').textContent = "Timetable loaded! Tap button below to open in your app.";
-                        document.getElementById('jsonPreview').textContent = formatted;
+                    document.getElementById('loadingState').style.display = 'none';
 
-                        // Deep Link for your app
-                        const deepLink = `mycollegemate://import?id=${docId}`;
-                        const btn = document.getElementById('openAppBtn');
-                        btn.href = deepLink;
-                        btn.style.display = 'block';
-                        document.getElementById('copyBtn').style.display = 'block';
+                    if (doc.exists) {
+                        try {
+                            const rawJson = doc.data().json;
+                            rawJsonText = JSON.stringify(JSON.parse(rawJson), null, 2);
+                            parsedData = JSON.parse(rawJson);
+
+                            document.getElementById('jsonPreview').textContent = rawJsonText;
+                            document.getElementById('contentArea').style.display = 'block';
+
+                            // Set Deep Link URL
+                            const deepLink = `mycollegemate://import?id=${docId}`;
+                            document.getElementById('openAppBtn').href = deepLink;
+
+                            renderTimetable();
+                        } catch (e) {
+                            showError("Corrupted Timetable Data", "Could not parse timetable structure.");
+                            console.error(e);
+                        }
                     } else {
-                        document.getElementById('status').textContent = "Timetable expired or not found.";
-                        document.getElementById('jsonPreview').textContent = "Error 404";
+                        showError("Timetable Expired or Not Found", "The requested schedule document does not exist.");
                     }
                 })
                 .catch((error) => {
-                    document.getElementById('status').textContent = "Error loading timetable.";
+                    document.getElementById('loadingState').style.display = 'none';
+                    showError("Database Connection Error", error.message);
                     console.error(error);
                 });
         } else {
-            document.getElementById('status').textContent = "No Timetable ID specified in URL.";
-            document.getElementById('jsonPreview').textContent = "N/A";
+            document.getElementById('loadingState').style.display = 'none';
+            showError("No Timetable ID Specified", "Please scan a valid QR code or open a share link from My College Mate app.");
         }
 
-        function copyData() {
-            const text = document.getElementById('jsonPreview').textContent;
-            navigator.clipboard.writeText(text).then(() => alert("Timetable data copied to clipboard!"));
+        function showError(title, desc) {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('contentArea').style.display = 'none';
+            document.getElementById('errorTitle').textContent = title;
+            document.getElementById('errorDesc').textContent = desc;
+            document.getElementById('errorState').style.display = 'flex';
+        }
+
+        // Render Tabs and Timetable Schedule
+        function renderTimetable() {
+            if (!parsedData || !parsedData.subjects) return;
+
+            const subjects = parsedData.subjects;
+            document.getElementById('subjectTotalCount').textContent = `${subjects.length} Subject${subjects.length !== 1 ? 's' : ''}`;
+
+            // Map day -> list of scheduled classes
+            const dayMap = {};
+            DAYS.forEach(d => dayMap[d] = []);
+
+            subjects.forEach(subj => {
+                if (subj.schedules && Array.isArray(subj.schedules)) {
+                    subj.schedules.forEach(sched => {
+                        // Find matching day (case insensitive)
+                        const dayName = DAYS.find(d => d.toLowerCase() === (sched.day || '').toLowerCase());
+                        if (dayName && sched.classTimes && Array.isArray(sched.classTimes)) {
+                            sched.classTimes.forEach(ct => {
+                                dayMap[dayName].push({
+                                    subjectName: subj.name,
+                                    startTime: ct.startTime || 'N/A',
+                                    endTime: ct.endTime || 'N/A',
+                                    roomNumber: ct.roomNumber && ct.roomNumber !== 'null' ? ct.roomNumber : 'N/A'
+                                });
+                            });
+                        }
+                    });
+                }
+            });
+
+            // Render Day Selector Tabs
+            const tabsContainer = document.getElementById('dayTabs');
+            tabsContainer.innerHTML = '';
+
+            DAYS.forEach(day => {
+                const count = dayMap[day].length;
+                const tab = document.createElement('div');
+                tab.className = `day-tab ${day === selectedDay ? 'active' : ''}`;
+                tab.onclick = () => {
+                    selectedDay = day;
+                    renderTimetable();
+                };
+                tab.innerHTML = `
+                    <span>${day.substring(0, 3)}</span>
+                    <span class="badge">${count}</span>
+                `;
+                tabsContainer.appendChild(tab);
+            });
+
+            // Render Classes for Selected Day
+            const scheduleList = document.getElementById('scheduleList');
+            scheduleList.innerHTML = '';
+
+            const currentClasses = dayMap[selectedDay] || [];
+
+            if (currentClasses.length === 0) {
+                scheduleList.innerHTML = `
+                    <div class="state-container" style="padding: 24px 12px;">
+                        <div class="state-icon empty-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                        </div>
+                        <p style="color: var(--text-sub); font-size: 14px; font-weight: 600;">No classes on ${selectedDay}</p>
+                    </div>
+                `;
+            } else {
+                currentClasses.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'schedule-card';
+                    const color = stringToColor(item.subjectName);
+
+                    card.innerHTML = `
+                        <div class="subject-strip" style="background: ${color}; box-shadow: 0 0 10px ${color};"></div>
+                        <div class="schedule-info">
+                            <div class="schedule-title">${escapeHtml(item.subjectName)}</div>
+                            <div class="schedule-meta">
+                                <div class="meta-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                    <span>${escapeHtml(item.startTime)} - ${escapeHtml(item.endTime)}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    <span>${escapeHtml(item.roomNumber)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    scheduleList.appendChild(card);
+                });
+            }
+        }
+
+        // Toggle Raw JSON Accordion
+        function toggleJsonView() {
+            const box = document.getElementById('jsonPreview');
+            const arrow = document.getElementById('jsonArrow');
+            if (box.classList.contains('show')) {
+                box.classList.remove('show');
+                arrow.textContent = '▼';
+            } else {
+                box.classList.add('show');
+                arrow.textContent = '▲';
+            }
+        }
+
+        // Copy Handlers & Toast
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast("Link copied to clipboard!");
+            });
+        }
+
+        function copyJsonData() {
+            if (!rawJsonText) return;
+            navigator.clipboard.writeText(rawJsonText).then(() => {
+                showToast("Timetable JSON copied!");
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
     </script>
 </body>
