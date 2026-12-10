@@ -503,7 +503,7 @@ $('openAppBtn').addEventListener('click', () => {
     clearTimeout(launchTimer);
     $('openHint').textContent = 'Opening MyCollegeMate…';
     launchTimer = setTimeout(() => {
-        if (document.visibilityState === 'visible') $('openHint').textContent = 'If the app did not open, install or update it using the store links below.';
+        if (document.visibilityState === 'visible') $('openHint').textContent = 'If the app did not open, install or update it using the store links below. Then press the Open Button again.';
     }, 1800);
 });
 function appHandoff() {
