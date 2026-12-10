@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared Timetable - My College Mate</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 20px; background: #0f0f11; color: #fff; text-align: center; }
+        .card { background: #1c1c1e; padding: 24px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); max-width: 450px; margin: 40px auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h2 { font-size: 22px; margin-bottom: 8px; }
+        p { color: #8e8e93; font-size: 14px; margin-bottom: 20px; }
+        .btn { display: block; width: 100%; padding: 14px; margin-top: 12px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; box-sizing: border-box; cursor: pointer; border: none; }
+        .btn-primary { background: linear-gradient(135deg, #00E5FF, #0A84FF); color: white; }
+        .btn-secondary { background: #2c2c2e; color: #0A84FF; }
+        pre { background: #000; color: #30d158; padding: 14px; border-radius: 12px; font-size: 12px; max-height: 220px; overflow-y: auto; text-align: left; }
+    </style>
+
+    <!-- Firebase Web SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+    <div class="card">
+        <h2>📅 Shared Timetable</h2>
+        <p id="status">Fetching timetable...</p>
+
+        <!-- Deep link button to open app -->
+        <a id="openAppBtn" href="#" class="btn btn-primary" style="display:none;">🚀 Open in My College Mate App</a>
+        <button id="copyBtn" onclick="copyData()" class="btn btn-secondary" style="display:none;">📋 Copy Timetable JSON</button>
+
+        <h4 style="text-align:left; margin-top:20px; color:#8e8e93;">Timetable Data Preview:</h4>
+        <pre id="jsonPreview">Loading...</pre>
+    </div>
+
+    <script>
+        // Your Firebase Web Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDzd4uV-I3DYaycJ5_2b_NmNaw9GqtPNQc",
+            authDomain: "my-college-mate-3b2e0.firebaseapp.com",
+            projectId: "my-college-mate-3b2e0",
+            storageBucket: "my-college-mate-3b2e0.firebasestorage.app",
+            messagingSenderId: "952798750066",
+            appId: "1:952798750066:web:4405fb41af42308645a9eb",
+            measurementId: "G-MYQXHLDRYX"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const docId = urlParams.get('id');
+
+        if (docId) {
+            db.collection("shared_timetables").doc(docId).get()
+                .then((doc) => {
+                    if (doc.exists) {
+                        const rawJson = doc.data().json;
+                        const formatted = JSON.stringify(JSON.parse(rawJson), null, 2);
+                        
+                        document.getElementById('status').textContent = "Timetable loaded! Tap button below to open in your app.";
+                        document.getElementById('jsonPreview').textContent = formatted;
+
+                        // Deep Link for your app
+                        const deepLink = `mycollegemate://import?id=${docId}`;
+                        const btn = document.getElementById('openAppBtn');
+                        btn.href = deepLink;
+                        btn.style.display = 'block';
+                        document.getElementById('copyBtn').style.display = 'block';
+                    } else {
+                        document.getElementById('status').textContent = "Timetable expired or not found.";
+                        document.getElementById('jsonPreview').textContent = "Error 404";
+                    }
+                })
+                .catch((error) => {
+                    document.getElementById('status').textContent = "Error loading timetable.";
+                    console.error(error);
+                });
+        } else {
+            document.getElementById('status').textContent = "No Timetable ID specified in URL.";
+            document.getElementById('jsonPreview').textContent = "N/A";
+        }
+
+        function copyData() {
+            const text = document.getElementById('jsonPreview').textContent;
+            navigator.clipboard.writeText(text).then(() => alert("Timetable data copied to clipboard!"));
+        }
+    </script>
+</body>
+</html>
