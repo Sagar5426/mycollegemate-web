@@ -8,18 +8,160 @@
 <meta property="og:title" content="Shared Timetable | MyCollegeMate">
 <meta property="og:description" content="View your weekly class schedule and import it into MyCollegeMate.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10131c" media="(prefers-color-scheme: dark)">
 <meta name="apple-itunes-app" content="app-id=6754844571">
 <link rel="icon" type="image/png" href="./college_hat.png">
 <link rel="apple-touch-icon" href="./college_hat.png">
 <style>
-:root{color-scheme:light dark;--bg:#f5f7fb;--surface:#fff;--surface2:#f2f5fa;--ink:#151c2c;--muted:#58657a;--line:#e1e6ef;--blue:#2459d3;--blue-soft:#eaf0ff;--green:#18744c;--green-soft:#e7f6ee;--shadow:0 12px 38px #1c376b0b;--radius:24px}
-@media(prefers-color-scheme:dark){:root{--bg:#101218;--surface:#191d27;--surface2:#222836;--ink:#f3f5fa;--muted:#aeb9ce;--line:#303747;--blue:#91b2ff;--blue-soft:#263854;--green:#83dbad;--green-soft:#203e34;--shadow:0 12px 38px #0002}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,a{font:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px} [hidden]{display:none!important} .wrap{max-width:1120px;margin:auto;padding:0 28px}.top{border-bottom:1px solid var(--line);background:var(--surface)}.top .wrap{height:78px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:46px;height:46px;object-fit:contain;border-radius:12px;background:white;flex:none}.brand strong{display:block;font-size:18px;letter-spacing:-.5px;line-height:1.25}.brand small{color:var(--muted);font-size:12px}.tag{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap}.icon{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.main{padding-top:36px;padding-bottom:20px}.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:750;text-transform:uppercase;color:var(--blue);margin:0 0 8px}.intro{margin-bottom:24px}.intro h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-1.8px;margin:0 0 10px;font-weight:760}.intro p{margin:0;color:var(--muted);font-size:16px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}.schedule{padding:25px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}.stat{background:var(--surface2);border-radius:15px;padding:13px 15px}.stat strong{display:block;font-size:25px;letter-spacing:-.8px;line-height:1.2}.stat span{font-size:11px;color:var(--muted);font-weight:600}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.section-head h2,.side h2{font-size:19px;letter-spacing:-.5px;margin:0}.section-head small{color:var(--muted);font-size:12px}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:23px}.day{padding:10px 2px 9px;min-width:0;min-height:62px;display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-weight:650;font-size:12px}.day:hover{background:var(--surface2)}.day .count{font-size:17px;line-height:1.2;color:var(--ink);font-weight:750}.day[aria-pressed=true]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}.day[aria-pressed=true] .count{color:var(--blue)}.day.today .day-name:after{content:'•';margin-left:3px;color:var(--blue)}.daily{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.daily h3{margin:0;font-size:17px}.daily span{font-size:12px;color:var(--muted)}.list{display:grid;gap:10px}.lesson{display:grid;grid-template-columns:110px 4px minmax(0,1fr);align-items:center;gap:14px;padding:14px 15px;border:1px solid var(--line);border-radius:15px;min-height:78px}.times{font-variant-numeric:tabular-nums;display:grid;gap:3px}.times strong{font-size:14px;font-weight:700}.times small{color:var(--muted);font-size:12px}.stripe{height:100%;min-height:38px;max-height:48px;border-radius:8px;background:var(--subject)}.lesson h4{font-size:15px;line-height:1.35;margin:0;overflow-wrap:anywhere}.room{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;margin-top:5px}.room .icon{width:14px;height:14px}.side{display:grid;gap:15px}.import{padding:24px;background:linear-gradient(150deg,#173d9a,#2459d3 65%,#3478e8);color:white;border:0;box-shadow:0 16px 36px #2459d325}.import .logo{width:57px;height:57px;margin-bottom:14px}.import .eyebrow{color:#d4e2ff;letter-spacing:1.25px}.import h2{font-size:25px;line-height:1.15;letter-spacing:-.7px}.import p{color:#e2ebff;font-size:13px;margin:10px 0 19px}.primary,.secondary,.store{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;text-decoration:none;font-weight:700;min-height:46px;padding:11px 13px;text-align:center}.primary{background:white;color:#194ab3;border:0;width:100%;font-size:14px;box-shadow:0 5px 15px #0b24643a}.primary:hover{background:#eaf0ff}.import .hint{font-size:11px;line-height:1.5;margin:11px 0 0;color:#e2ebff}.tools{padding:19px}.tools h2{font-size:15px;margin-bottom:11px}.secondary{width:100%;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:13px;margin-top:8px;justify-content:flex-start}.secondary:hover,.store:hover{border-color:var(--blue)}.secondary .icon,.store .icon{width:18px;height:18px}.download{padding:18px 19px}.download p{margin:5px 0 12px;color:var(--muted);font-size:12px}.download h2{font-size:16px}.stores{display:grid;gap:8px}.store{justify-content:flex-start;border:1px solid var(--line);font-size:13px;min-height:42px}.store .arrow{margin-left:auto}.state{padding:44px 24px;text-align:center;min-height:250px;display:grid;place-content:center;justify-items:center;gap:12px}.state h2,.state h3{margin:0;font-size:20px;letter-spacing:-.5px}.state p{max-width:400px;color:var(--muted);margin:0;font-size:14px}.state-symbol{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:var(--blue-soft);color:var(--blue)}.state-symbol .icon{width:26px;height:26px}.empty{min-height:190px;padding:25px;border:1px dashed var(--line);border-radius:16px}.spinner{width:32px;height:32px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}details{border-top:1px solid var(--line);margin-top:22px;padding-top:15px}summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:600}pre{padding:13px;background:var(--surface2);border-radius:10px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}.footer{display:flex;justify-content:space-between;gap:12px;padding-top:24px;padding-bottom:30px;color:var(--muted);font-size:12px}.footer a{text-decoration:none}.footer a:hover{text-decoration:underline}.toast{position:fixed;z-index:10;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);border-radius:14px;padding:12px 19px;box-shadow:var(--shadow);max-width:calc(100% - 28px);text-align:center;font-size:13px}.retry{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:10px 18px;font-weight:650}.noscript{padding:18px;color:var(--muted)}
-@media(max-width:780px){.wrap{padding-left:18px;padding-right:18px}.top .wrap{height:70px}.main{padding-top:27px}.layout{grid-template-columns:1fr;gap:16px}.side{display:contents}.import{grid-row:1;padding:20px}.import .logo{float:left;margin:0 12px 10px 0;width:48px;height:48px}.import .eyebrow{margin-bottom:4px}.import h2{font-size:21px}.import p{clear:both;margin:13px 0}.schedule{padding:18px}.tools,.download{padding:18px}.footer{flex-wrap:wrap}.intro{margin-bottom:18px}}
-@media(max-width:380px){.wrap{padding-left:12px;padding-right:12px}.tag{display:none}.schedule{padding:13px}.day{font-size:11px}.days{gap:4px}.stat{padding:10px}.lesson{grid-template-columns:83px 3px minmax(0,1fr);gap:9px;padding:12px 10px}.times strong{font-size:12px}.times small{font-size:11px}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition:none!important}}
+
+:root {
+    color-scheme: light dark;
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --soft: #f3f5fa;
+    --ink: #19243b;
+    --muted: #5d6b82;
+    --line: #e2e7f0;
+    --blue: #2659d3;
+    --blue-soft: #eaf0ff;
+    --shadow: 0 8px 32px #1e386b09;
+    --radius: 24px;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #10131c;
+        --surface: #191e2a;
+        --soft: #222938;
+        --ink: #f1f4fc;
+        --muted: #aab6cc;
+        --line: #30394a;
+        --blue: #9dbbff;
+        --blue-soft: #25375a;
+        --shadow: 0 8px 32px #0002;
+    }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+button, a { font: inherit; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--blue); outline-offset: 3px;
+}
+.wrap { width: min(100%, 820px); margin: auto; padding: 0 24px; }
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 46px; height: 46px; border-radius: 13px; object-fit: contain; background: #fff; flex: none; }
+.brand strong { display: block; font-size: 18px; letter-spacing: -.6px; line-height: 1.25; }
+.brand small, .tag { font-size: 12px; color: var(--muted); }
+.tag { display: flex; align-items: center; gap: 7px; }
+main { padding-top: 26px !important; padding-bottom: 16px !important; }
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    align-items: center;
+    gap: 28px;
+    padding: 34px;
+    border-radius: 28px;
+    background: radial-gradient(ellipse at 100% 0%, #6688f6 0%, transparent 52%), linear-gradient(135deg, #172d73 0%, #2555cd 100%);
+    color: white;
+    box-shadow: 0 16px 42px #2459d32a;
+}
+.eyebrow { margin: 0 0 13px; display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 750; letter-spacing: 1.3px; text-transform: uppercase; color: #e0eaff; }
+.eyebrow .icon { width: 16px; height: 16px; }
+h1 { margin: 0; font-size: clamp(30px, 5vw, 43px); font-weight: 780; letter-spacing: -1.5px; line-height: 1.12; }
+h1 span { color: #bbd9ff; }
+.hero .description { color: #e0eaff; max-width: 455px; margin: 13px 0 21px; font-size: 14px; }
+.primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 19px; min-height: 52px; border-radius: 14px; background: white; color: #204ab2; text-decoration: none; font-weight: 750; box-shadow: 0 6px 18px #10255c45; }
+.primary:hover { background: #edf3ff; }
+.hero .hint { margin: 11px 0 0; color: #e0eaff; font-size: 12px; }
+.hero-art { padding: 14px; border: 1px solid #ffffff55; border-radius: 21px; background: #ffffff17; transform: rotate(5deg); box-shadow: 0 14px 32px #11266040; pointer-events: none; }
+.art-top { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; margin-bottom: 12px; }
+.art-top .logo { width: 30px; height: 30px; border-radius: 9px; }
+.art-row { display: flex; align-items: center; gap: 8px; background: #ffffffef; border-radius: 8px; height: 31px; margin-top: 7px; padding: 7px; }
+.art-row i { width: 4px; height: 18px; border-radius: 3px; background: #6487ed; }
+.art-row:nth-child(3) i { background: #36a98c; }
+.art-row:nth-child(4) i { background: #e6a64c; }
+.art-row b { height: 5px; width: 65%; background: #c9d5ee; border-radius: 4px; }
+.art-check { display: flex; align-items: center; justify-content: center; gap: 5px; color: #fff; font-size: 11px; margin-top: 12px; font-weight: 700; }
+.art-check .icon { width: 15px; height: 15px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.schedule { padding: 25px; margin-top: 22px; }
+.section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+.section-head h2 { margin: 0; font-size: 23px; letter-spacing: -.7px; }
+.section-head p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.stat { display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 11px; border-radius: 9px; background: var(--soft); font-size: 12px; color: var(--muted); }
+.stat strong { color: var(--ink); font-size: 13px; }
+.days { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: thin; padding: 4px 2px 10px; margin-bottom: 12px; }
+.day { flex: 0 0 auto; min-height: 42px; display: flex; gap: 7px; align-items: center; border: 1px solid var(--line); border-radius: 24px; padding: 8px 13px; background: var(--soft); color: var(--muted); font-weight: 650; font-size: 13px; white-space: nowrap; }
+.day:hover { border-color: var(--blue); }
+.day .count { font-size: 11px; min-width: 20px; padding: 1px 5px; border-radius: 12px; background: var(--surface); color: var(--ink); text-align: center; }
+.day[aria-pressed="true"] { background: #2859d1; color: #fff; border-color: #2859d1; }
+.day[aria-pressed="true"] .count { background: #ffffff28; color: #fff; }
+.day.today .day-name::after { content: '•'; margin-left: 4px; color: currentColor; }
+.daily { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 6px 0 13px; }
+.daily h3 { margin: 0; font-size: 16px; letter-spacing: -.15px; }
+.daily span { color: var(--muted); font-size: 12px; }
+.list { display: grid; gap: 10px; }
+.lesson { display: flex; align-items: stretch; gap: 14px; padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: var(--soft); }
+.stripe { width: 4px; border-radius: 5px; background: var(--subject); flex: none; }
+.lesson-info { flex: 1; min-width: 0; }
+.lesson h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.35; letter-spacing: -.15px; overflow-wrap: anywhere; }
+.lesson-meta { display: flex; flex-wrap: wrap; gap: 5px 16px; }
+.meta-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.meta-item .icon { width: 15px; height: 15px; }
+.week-group { display: grid; gap: 9px; }
+.week-group + .week-group { margin-top: 12px; }
+.week-group h4.group-title { margin: 0 0 2px; font-size: 14px; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+.secondary, .store, .retry { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 43px; padding: 9px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 650; text-decoration: none; }
+.secondary:hover, .store:hover, .retry:hover { border-color: var(--blue); }
+.secondary .icon, .store .icon { width: 17px; height: 17px; }
+.download { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 23px; margin-top: 18px; }
+.download h2 { margin: 0; font-size: 15px; }
+.download p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.stores { display: flex; flex-wrap: wrap; gap: 7px; }
+details { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-size: 12px; color: var(--muted); font-weight: 650; }
+pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 240px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+.state { display: grid; justify-items: center; place-content: center; text-align: center; gap: 12px; padding: 34px 20px; min-height: 220px; margin-top: 20px; }
+.state h2, .state h3 { margin: 0; font-size: 19px; }
+.state p { margin: 0; color: var(--muted); max-width: 420px; font-size: 14px; }
+.state-symbol { display: grid; place-items: center; width: 48px; height: 48px; background: var(--blue-soft); color: var(--blue); border-radius: 15px; }
+.state-symbol .icon { width: 24px; height: 24px; }
+.empty { border: 1px dashed var(--line); border-radius: 16px; margin: 0; min-height: 150px; }
+.spinner { width: 32px; height: 32px; border: 3px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 8px; padding-bottom: 28px; color: var(--muted); font-size: 12px; }
+.toast { position: fixed; z-index: 10; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 12px 18px; border-radius: 14px; background: var(--ink); color: var(--surface); max-width: calc(100% - 32px); font-size: 13px; text-align: center; box-shadow: var(--shadow); }
+@media (max-width: 600px) {
+    .wrap { padding-left: 16px; padding-right: 16px; }
+    .top .wrap { min-height: 68px; }
+    .tag { display: none; }
+    main { padding-top: 16px !important; }
+    .hero { grid-template-columns: 1fr; padding: 25px 21px; border-radius: 23px; }
+    .hero-art { display: none; }
+    .hero .primary { width: 100%; }
+    .hero .hint { text-align: center; }
+    .schedule { padding: 17px; margin-top: 16px; }
+    .download { padding: 17px; }
+    .tools .secondary { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; } }
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
@@ -35,26 +177,72 @@
 <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M10 18h4"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
 <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5m0 4h.01"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 </svg>
-<header class="top"><div class="wrap"><div class="brand"><img class="logo" src="./college_hat.png" alt="MyCollegeMate app icon" width="46" height="46"><div><strong>MyCollegeMate</strong><small>Student companion</small></div></div><div class="tag"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Timetable sharing</div></div></header>
-<main class="wrap main">
-<div class="intro"><p class="eyebrow">Shared with you</p><h1>College timetable</h1><p>View your weekly schedule or import it directly into MyCollegeMate.</p></div>
-<noscript><p class="noscript">Please enable JavaScript to view your shared timetable.</p></noscript>
-<section class="panel state" id="loadingState" role="status"><div class="spinner" aria-hidden="true"></div><h2>Loading timetable</h2><p>Getting the shared schedule ready for you.</p></section>
-<section class="panel state" id="errorState" role="alert" hidden><div class="state-symbol"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></div><h2 id="errorTitle"></h2><p id="errorDesc"></p><button class="retry" id="retryBtn" type="button" hidden>Try again</button><a href="https://apps.apple.com/app/id6754844571">Get MyCollegeMate for iOS</a><a href="https://play.google.com/store/apps/details?id=com.sagar.mycollegemate">Get MyCollegeMate for Android</a></section>
-<div class="layout" id="contentArea" hidden>
-<section class="panel schedule" aria-label="Weekly timetable">
-<div class="stats"><div class="stat"><strong id="subjectTotal">0</strong><span>Subjects</span></div><div class="stat"><strong id="classTotal">0</strong><span>Weekly classes</span></div><div class="stat"><strong id="dayTotal">0</strong><span>Class days</span></div></div>
-<div class="section-head"><h2>Weekly schedule</h2><small>Choose a day</small></div>
-<div class="days" id="dayTabs" role="group" aria-label="Day of the week"></div>
-<div class="daily"><h3 id="dayHeading"></h3><span id="dayCount"></span></div><div class="list" id="scheduleList" aria-live="polite"></div>
-<details><summary>View raw timetable data (JSON)</summary><pre id="jsonPreview"></pre></details>
-</section>
-<aside class="side">
-<section class="panel import"><img class="logo" src="./college_hat.png" alt="" width="57" height="57"><p class="eyebrow">Make it yours</p><h2>Take your timetable with you.</h2><p>Import the full weekly schedule into MyCollegeMate and manage your classes in one place.</p><a id="openAppBtn" class="primary" href="#"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg> Open in MyCollegeMate</a><p class="hint" id="openHint" role="status">Already have the app? Tap to open it directly.</p></section>
-<section class="panel tools"><h2>Share &amp; export</h2><button class="secondary" id="shareBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Share timetable</button><button class="secondary" id="copyLinkBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg> Copy share link</button><button class="secondary" id="copyDataBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy timetable data</button></section>
-<section class="panel download"><h2>Don't have the app?</h2><p>Available for iPhone, iPad and Android.</p><div class="stores"><a class="store" href="https://apps.apple.com/app/id6754844571"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> App Store <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="store" href="https://play.google.com/store/apps/details?id=com.sagar.mycollegemate"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Google Play <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></section>
-</aside></div></main>
+
+<header class="top">
+    <div class="wrap">
+        <div class="brand">
+            <img class="logo" src="./college_hat.png" alt="" width="46" height="46">
+            <div><strong>MyCollegeMate</strong><small>Your student companion</small></div>
+        </div>
+        <div class="tag"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Shared timetable</div>
+    </div>
+</header>
+<main class="wrap">
+    <section class="hero" aria-labelledby="heroTitle">
+        <div>
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Instant timetable import</p>
+            <h1 id="heroTitle">Import your full timetable <span>in one tap.</span></h1>
+            <p class="description">No manual entry. Add every subject, class time and room from this shared timetable to MyCollegeMate.</p>
+            <a id="openAppBtn" class="primary" href="#" hidden><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg> Open in MyCollegeMate</a>
+            <p class="hint" id="openHint" role="status">Open a shared timetable to import it into the app.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="art-top"><img class="logo" src="./college_hat.png" alt=""> My timetable</div>
+            <div class="art-row"><i></i><b></b></div>
+            <div class="art-row"><i></i><b></b></div>
+            <div class="art-row"><i></i><b></b></div>
+            <div class="art-check"><svg class="icon"><use href="#i-check"/></svg> Ready to import</div>
+        </div>
+    </section>
+    <noscript><p>Please enable JavaScript to view your shared timetable.</p></noscript>
+    <section class="panel state" id="loadingState" role="status">
+        <div class="spinner" aria-hidden="true"></div><h2>Loading timetable</h2><p>Getting the shared schedule ready for you.</p>
+    </section>
+    <section class="panel state" id="errorState" role="alert" hidden>
+        <div class="state-symbol"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></div>
+        <h2 id="errorTitle"></h2><p id="errorDesc"></p><button class="retry" id="retryBtn" type="button" hidden>Try again</button>
+    </section>
+    <div id="contentArea" hidden>
+        <section class="panel schedule" aria-label="Shared timetable">
+            <div class="section-head"><div><h2>College class schedule</h2><p>Choose a day to see its classes, or view the entire week.</p></div><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+            <div class="stats">
+                <span class="stat"><strong id="subjectTotal">0</strong> Subjects</span>
+                <span class="stat"><strong id="classTotal">0</strong> Weekly classes</span>
+                <span class="stat"><strong id="dayTotal">0</strong> Class days</span>
+            </div>
+            <div class="days" id="dayTabs" role="group" aria-label="Choose schedule day"></div>
+            <div class="daily"><h3 id="dayHeading"></h3><span id="dayCount"></span></div>
+            <div class="list" id="scheduleList" aria-live="polite"></div>
+            <details><summary>View raw timetable data (JSON)</summary><pre id="jsonPreview"></pre></details>
+        </section>
+        <div class="tools" aria-label="Share and export">
+            <button class="secondary" id="shareBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Share timetable</button>
+            <button class="secondary" id="copyLinkBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg> Copy link</button>
+            <button class="secondary" id="copyDataBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy data</button>
+        </div>
+    </div>
+    <section class="panel download" aria-label="Download MyCollegeMate">
+        <div><h2>Don't have MyCollegeMate yet?</h2><p>Available for iPhone, iPad and Android.</p></div>
+        <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id6754844571"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> App Store <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.sagar.mycollegemate"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Google Play <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+    </section>
+</main>
 <footer class="wrap footer"><span>Powered by <strong>MyCollegeMate</strong></span><span>Built for students.</span></footer>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
@@ -67,91 +255,265 @@ const firebaseConfig = {
             appId: "1:952798750066:web:4405fb41af42308645a9eb",
             measurementId: "G-MYQXHLDRYX"
         };
-const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-const today = DAYS[(new Date().getDay()+6)%7];
-let selectedDay = today, rawJsonText = '', toastTimer, launchTimer;
-let dayMap = Object.fromEntries(DAYS.map(day=>[day,[]]));
-const $ = id=>document.getElementById(id);
+
+// Timetable state and helpers
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const today = DAYS[(new Date().getDay() + 6) % 7];
+let selectedDay = today;
+let rawJsonText = '', toastTimer, launchTimer;
+let dayMap = Object.fromEntries(DAYS.map(day => [day, []]));
+const $ = id => document.getElementById(id);
 const docId = new URLSearchParams(location.search).get('id');
-const validId = id=>typeof id==='string' && id.trim().length>0 && !id.includes('/') && id!=='.' && id!=='..' && new TextEncoder().encode(id).length<=1500;
-function timeValue(value){
- const m=String(value).trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
- if(!m)return Infinity;
- let h=Number(m[1]), min=Number(m[2]);
- if(min>59 || (m[3] ? h<1||h>12 : h>23))return Infinity;
- if(m[3])h=h%12+(m[3].toUpperCase()==='PM'?12:0);
- return h*60+min;
+const validId = id => typeof id === 'string' && id.trim().length > 0 && !id.includes('/') && id !== '.' && id !== '..' && new TextEncoder().encode(id).length <= 1500;
+
+function timeValue(value) {
+    const m = String(value).trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+    if (!m) return Infinity;
+    let h = Number(m[1]), min = Number(m[2]);
+    if (min > 59 || (m[3] ? h < 1 || h > 12 : h > 23)) return Infinity;
+    if (m[3]) h = h % 12 + (m[3].toUpperCase() === 'PM' ? 12 : 0);
+    return h * 60 + min;
 }
-function stringToColor(str){let hash=0;for(let i=0;i<str.length;i++){hash=((hash<<5)-hash)+str.charCodeAt(i);hash|=0;}return `hsl(${Math.abs(hash)%360}, 75%, 60%)`;}
-function showError(title,desc,retry=false){$('loadingState').hidden=true;$('contentArea').hidden=true;$('errorTitle').textContent=title;$('errorDesc').textContent=desc;$('retryBtn').hidden=!retry;$('errorState').hidden=false;}
-function prepareData(data){
- if(!data || !Array.isArray(data.subjects))throw new Error('Missing subjects');
- dayMap=Object.fromEntries(DAYS.map(day=>[day,[]]));
- for(const subj of data.subjects){
-  if(!subj || typeof subj.name!=='string' || !Array.isArray(subj.schedules))throw new Error('Invalid subject');
-  for(const sched of subj.schedules){
-   if(!sched || typeof sched.day!=='string' || !Array.isArray(sched.classTimes))throw new Error('Invalid schedule');
-   const day=DAYS.find(d=>d.toLowerCase()===sched.day.trim().toLowerCase());
-   if(!day)continue;
-   for(const ct of sched.classTimes){
-    if(!ct || typeof ct!=='object')throw new Error('Invalid class');
-    dayMap[day].push({subjectName:subj.name,startTime:String(ct.startTime||'N/A'),endTime:String(ct.endTime||'N/A'),roomNumber:ct.roomNumber==null||ct.roomNumber==='null'?'':String(ct.roomNumber)});
-   }
-  }
- }
- for(const day of DAYS)dayMap[day].sort((a,b)=>{const x=timeValue(a.startTime),y=timeValue(b.startTime);return x===y?0:x-y;});
- $('subjectTotal').textContent=data.subjects.length;
- $('classTotal').textContent=DAYS.reduce((n,d)=>n+dayMap[d].length,0);
- $('dayTotal').textContent=DAYS.filter(d=>dayMap[d].length>0).length;
- rawJsonText=JSON.stringify(data,null,2);$('jsonPreview').textContent=rawJsonText;
- renderTabs();renderDay();
+
+function stringToColor(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+    }
+    return `hsl(${Math.abs(hash) % 360}, 75%, 60%)`;
 }
-function renderTabs(){
- $('dayTabs').replaceChildren();
- for(const day of DAYS){
-  const btn=document.createElement('button');btn.type='button';btn.className='day'+(day===today?' today':'');btn.setAttribute('aria-pressed',String(day===selectedDay));btn.setAttribute('aria-label',`${day}${day===today?', today':''}, ${dayMap[day].length} classes`);
-  const label=document.createElement('span');label.className='day-name';label.textContent=day.slice(0,3);
-  const count=document.createElement('span');count.className='count';count.textContent=dayMap[day].length;btn.append(label,count);
-  btn.addEventListener('click',()=>{selectedDay=day;for(const b of $('dayTabs').children)b.setAttribute('aria-pressed',String(b===btn));renderDay();});$('dayTabs').append(btn);
- }
+
+function totalClasses() {
+    return DAYS.reduce((n, day) => n + dayMap[day].length, 0);
 }
-function renderDay(){
- const items=dayMap[selectedDay];$('dayHeading').textContent=selectedDay+(selectedDay===today?' · Today':'');$('dayCount').textContent=`${items.length} ${items.length===1?'class':'classes'}`;
- const list=$('scheduleList');list.replaceChildren();
- if(!items.length){const empty=document.createElement('div');empty.className='state empty';empty.innerHTML='<div class="state-symbol"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div><h3>No classes scheduled</h3><p>Enjoy your free time.</p>';list.append(empty);return;}
- for(const item of items){
-  const row=document.createElement('article');row.className='lesson';row.style.setProperty('--subject',stringToColor(item.subjectName));
-  row.innerHTML='<div class="times"><strong></strong><small></small></div><div class="stripe" aria-hidden="true"></div><div><h4></h4><div class="room"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span></span></div></div>';
-  row.querySelector('strong').textContent=item.startTime;row.querySelector('small').textContent=item.endTime;row.querySelector('h4').textContent=item.subjectName;
-  row.querySelector('.room span').textContent=item.roomNumber;row.querySelector('.room').hidden=!item.roomNumber||item.roomNumber==='N/A';list.append(row);
- }
+
+function classLabel(count) {
+    return `${count} ${count === 1 ? 'class' : 'classes'}`;
 }
-async function loadTimetable(){
- $('errorState').hidden=true;$('loadingState').hidden=false;$('contentArea').hidden=true;
- if(!validId(docId)){showError('No valid timetable link','Open a shared link or scan a QR code from MyCollegeMate to view a timetable.');return;}
- try{
-  if(!window.firebase)throw new Error('Firebase SDK unavailable');
-  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
-  const doc=await firebase.firestore().collection('shared_timetables').doc(docId).get();
-  if(!doc.exists){showError('Timetable not found','This shared link may have expired or been removed. Ask the sender for a new link.');return;}
-  try{prepareData(JSON.parse(doc.data().json));}catch(error){console.error(error);showError('Unable to read timetable','This timetable contains invalid data. Ask the sender to share it again.');return;}
-  $('openAppBtn').href=`mycollegemate://import?id=${encodeURIComponent(docId)}`;
-  $('loadingState').hidden=true;$('contentArea').hidden=false;
- }catch(error){console.error(error);showError('Could not load timetable','Check your internet connection and try again. The timetable may no longer be accessible.',true);}
+
+function showError(title, desc, retry = false) {
+    $('loadingState').hidden = true;
+    $('contentArea').hidden = true;
+    $('errorTitle').textContent = title;
+    $('errorDesc').textContent = desc;
+    $('retryBtn').hidden = !retry;
+    $('errorState').hidden = false;
 }
-function showToast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3000);}
-async function copy(text,message){
- try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}else{const el=document.createElement('textarea');el.value=text;el.style.position='fixed';el.style.opacity='0';document.body.append(el);el.select();let ok=false;try{ok=document.execCommand('copy');}finally{el.remove();}if(!ok)throw new Error('Copy failed');}showToast(message);}catch{showToast('Could not copy. Try selecting and copying the text manually.');}
+
+// Preserve the existing Firestore JSON format; build a day-based index once.
+function prepareData(data) {
+    if (!data || !Array.isArray(data.subjects)) throw new Error('Missing subjects');
+    dayMap = Object.fromEntries(DAYS.map(day => [day, []]));
+    for (const subject of data.subjects) {
+        if (!subject || typeof subject.name !== 'string' || !Array.isArray(subject.schedules)) throw new Error('Invalid subject');
+        for (const schedule of subject.schedules) {
+            if (!schedule || typeof schedule.day !== 'string' || !Array.isArray(schedule.classTimes)) throw new Error('Invalid schedule');
+            const day = DAYS.find(d => d.toLowerCase() === schedule.day.trim().toLowerCase());
+            if (!day) continue;
+            for (const ct of schedule.classTimes) {
+                if (!ct || typeof ct !== 'object') throw new Error('Invalid class');
+                dayMap[day].push({
+                    subjectName: subject.name,
+                    startTime: String(ct.startTime || 'N/A'),
+                    endTime: String(ct.endTime || 'N/A'),
+                    roomNumber: ct.roomNumber == null || ct.roomNumber === 'null' ? '' : String(ct.roomNumber)
+                });
+            }
+        }
+    }
+    for (const day of DAYS) {
+        dayMap[day].sort((a, b) => {
+            const x = timeValue(a.startTime), y = timeValue(b.startTime);
+            return x === y ? 0 : x - y;
+        });
+    }
+    $('subjectTotal').textContent = data.subjects.length;
+    $('classTotal').textContent = totalClasses();
+    $('dayTotal').textContent = DAYS.filter(day => dayMap[day].length > 0).length;
+    rawJsonText = JSON.stringify(data, null, 2);
+    $('jsonPreview').textContent = rawJsonText;
+    renderTabs();
+    renderDay();
 }
-$('copyLinkBtn').addEventListener('click',()=>copy(location.href,'Share link copied'));
-$('copyDataBtn').addEventListener('click',()=>copy(rawJsonText,'Timetable data copied'));
-$('shareBtn').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'MyCollegeMate timetable',url:location.href});}catch(e){if(e.name!=='AbortError')copy(location.href,'Share link copied');}}else{copy(location.href,'Share link copied');}});
-// Do not delay the direct anchor navigation or redirect automatically to a store.
-$('openAppBtn').addEventListener('click',()=>{clearTimeout(launchTimer);$('openHint').textContent='Opening MyCollegeMate…';launchTimer=setTimeout(()=>{if(document.visibilityState==='visible')$('openHint').textContent='If the app did not open, install or update it using the links below, then try again.';},1800);});
-function appHandoff(){clearTimeout(launchTimer);$('openHint').textContent='Already have the app? Tap to open it directly.';}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)appHandoff();});window.addEventListener('pagehide',appHandoff);
-$('retryBtn').addEventListener('click',loadTimetable);
-window.addEventListener('DOMContentLoaded',loadTimetable);
+
+// Horizontal day chips, like the original website, plus an optional full-week view.
+function renderTabs() {
+    const tabs = $('dayTabs');
+    tabs.replaceChildren();
+    for (const day of ['All', ...DAYS]) {
+        const count = day === 'All' ? totalClasses() : dayMap[day].length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day' + (day === today ? ' today' : '');
+        btn.setAttribute('aria-pressed', String(day === selectedDay));
+        btn.setAttribute('aria-label', `${day === 'All' ? 'All days' : day}${day === today ? ', today' : ''}, ${classLabel(count)}`);
+        const label = document.createElement('span');
+        label.className = 'day-name';
+        label.textContent = day === 'All' ? 'All days' : day.slice(0, 3);
+        const badge = document.createElement('span');
+        badge.className = 'count';
+        badge.textContent = count;
+        btn.append(label, badge);
+        btn.addEventListener('click', () => {
+            selectedDay = day;
+            for (const b of tabs.children) b.setAttribute('aria-pressed', String(b === btn));
+            renderDay();
+        });
+        tabs.append(btn);
+    }
+}
+
+function makeLesson(item) {
+    const card = document.createElement('article');
+    card.className = 'lesson';
+    card.style.setProperty('--subject', stringToColor(item.subjectName));
+    card.innerHTML = `
+        <div class="stripe" aria-hidden="true"></div>
+        <div class="lesson-info">
+            <h4></h4>
+            <div class="lesson-meta">
+                <div class="meta-item time"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span></span></div>
+                <div class="meta-item room"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span></span></div>
+            </div>
+        </div>`;
+    // Firestore content is inserted as text, never interpreted as HTML.
+    card.querySelector('h4').textContent = item.subjectName;
+    card.querySelector('.time span').textContent = `${item.startTime} – ${item.endTime}`;
+    card.querySelector('.room span').textContent = item.roomNumber;
+    card.querySelector('.room').hidden = !item.roomNumber || item.roomNumber === 'N/A';
+    return card;
+}
+
+function renderDay() {
+    const list = $('scheduleList');
+    list.replaceChildren();
+    const all = selectedDay === 'All';
+    const count = all ? totalClasses() : dayMap[selectedDay].length;
+    $('dayHeading').textContent = all ? 'All classes this week' : selectedDay + (selectedDay === today ? ' · Today' : '');
+    $('dayCount').textContent = classLabel(count);
+    if (!count) {
+        const empty = document.createElement('div');
+        empty.className = 'state empty';
+        empty.innerHTML = '<div class="state-symbol"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div><h3>No classes scheduled</h3><p>Enjoy your free time.</p>';
+        list.append(empty);
+        return;
+    }
+    if (!all) {
+        for (const item of dayMap[selectedDay]) list.append(makeLesson(item));
+        return;
+    }
+    for (const day of DAYS) {
+        if (!dayMap[day].length) continue;
+        const group = document.createElement('section');
+        group.className = 'week-group';
+        const title = document.createElement('h4');
+        title.className = 'group-title';
+        title.textContent = `${day} · ${classLabel(dayMap[day].length)}`;
+        group.append(title);
+        for (const item of dayMap[day]) group.append(makeLesson(item));
+        list.append(group);
+    }
+}
+
+// Load a shared timetable by its existing document ID.
+async function loadTimetable() {
+    $('errorState').hidden = true;
+    $('loadingState').hidden = false;
+    $('contentArea').hidden = true;
+    $('openAppBtn').hidden = true;
+    $('openHint').textContent = 'Open a shared timetable to import it into the app.';
+    if (!validId(docId)) {
+        showError('No valid timetable link', 'Open a shared link or scan a QR code from MyCollegeMate to view a timetable.');
+        return;
+    }
+    try {
+        if (!window.firebase) throw new Error('Firebase SDK unavailable');
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const doc = await firebase.firestore().collection('shared_timetables').doc(docId).get();
+        if (!doc.exists) {
+            showError('Timetable not found', 'This shared link may have expired or been removed. Ask the sender for a new link.');
+            return;
+        }
+        try {
+            prepareData(JSON.parse(doc.data().json));
+        } catch (error) {
+            console.error(error);
+            showError('Unable to read timetable', 'This timetable contains invalid data. Ask the sender to share it again.');
+            return;
+        }
+        $('openAppBtn').href = `mycollegemate://import?id=${encodeURIComponent(docId)}`;
+        $('openAppBtn').hidden = false;
+        $('openHint').textContent = 'Already have the app? Tap to open and review your import.';
+        $('loadingState').hidden = true;
+        $('contentArea').hidden = false;
+        const active = $('dayTabs').querySelector('[aria-pressed="true"]');
+        if (active) {
+            const tabs = $('dayTabs');
+            tabs.scrollLeft = Math.max(0, active.offsetLeft - tabs.offsetLeft - tabs.clientWidth / 2 + active.offsetWidth / 2);
+        }
+    } catch (error) {
+        console.error(error);
+        showError('Could not load timetable', 'Check your internet connection and try again. The timetable may no longer be accessible.', true);
+    }
+}
+
+function showToast(message) {
+    clearTimeout(toastTimer);
+    $('toast').textContent = message;
+    $('toast').hidden = false;
+    toastTimer = setTimeout(() => $('toast').hidden = true, 3000);
+}
+
+async function copy(text, message) {
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+        } else {
+            const el = document.createElement('textarea');
+            el.value = text;
+            el.style.position = 'fixed';
+            el.style.opacity = '0';
+            document.body.append(el);
+            el.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } finally { el.remove(); }
+            if (!ok) throw new Error('Copy failed');
+        }
+        showToast(message);
+    } catch {
+        showToast('Could not copy. Try selecting and copying the text manually.');
+    }
+}
+
+$('copyLinkBtn').addEventListener('click', () => copy(location.href, 'Share link copied'));
+$('copyDataBtn').addEventListener('click', () => copy(rawJsonText, 'Timetable data copied'));
+$('shareBtn').addEventListener('click', async () => {
+    if (navigator.share) {
+        try { await navigator.share({ title: 'MyCollegeMate timetable', url: location.href }); }
+        catch (error) { if (error.name !== 'AbortError') copy(location.href, 'Share link copied'); }
+    } else {
+        copy(location.href, 'Share link copied');
+    }
+});
+
+// Let the browser open the custom scheme immediately from the user's tap.
+// Never automatically redirect to a store or claim that installation was detected.
+$('openAppBtn').addEventListener('click', () => {
+    clearTimeout(launchTimer);
+    $('openHint').textContent = 'Opening MyCollegeMate…';
+    launchTimer = setTimeout(() => {
+        if (document.visibilityState === 'visible') $('openHint').textContent = 'If the app did not open, install or update it using the store links below.';
+    }, 1800);
+});
+function appHandoff() {
+    clearTimeout(launchTimer);
+    $('openHint').textContent = 'Already have the app? Tap to open and review your import.';
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) appHandoff(); });
+window.addEventListener('pagehide', appHandoff);
+$('retryBtn').addEventListener('click', loadTimetable);
+window.addEventListener('DOMContentLoaded', loadTimetable);
 </script>
 </body>
 </html>
