@@ -170,7 +170,31 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
 .empty { border: 1px dashed var(--line); border-radius: 16px; margin: 0; min-height: 150px; }
 .spinner { width: 32px; height: 32px; border: 3px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 8px; padding-bottom: 28px; color: var(--muted); font-size: 12px; }
+.footer { padding-top: 22px; padding-bottom: 36px; }
+.footer-card { overflow: hidden; }
+.footer-support { padding: 24px 25px; }
+.footer-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 11px; font-weight: 750; letter-spacing: .5px; text-transform: uppercase; }
+.footer-badge .icon { width: 14px; height: 14px; }
+.footer-support h2 { margin: 12px 0 8px; font-size: 20px; letter-spacing: -.4px; line-height: 1.3; color: var(--ink); }
+.footer-story { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 68ch; }
+.footer-reviews { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.review-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 10px 15px; border-radius: 13px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; transition: transform .16s ease, border-color .16s ease, background-color .16s ease; }
+.review-btn:hover { border-color: var(--blue); background: var(--blue-soft); transform: translateY(-1px); }
+.review-btn .icon { width: 17px; height: 17px; flex: none; }
+.review-btn .store-fill { stroke: none; fill: currentColor; }
+.review-btn.play .store-fill { color: #26864d; }
+@media (prefers-color-scheme: dark) { .review-btn.play .store-fill { color: #54d186; } }
+.review-btn .stars { color: #f59e0b; letter-spacing: 1px; font-size: 12px; }
+.review-btn .launch-arrow { width: 15px; height: 15px; color: var(--muted); margin-inline-start: 2px; }
+.footer-about { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 25px; border-top: 1px solid var(--line); background: var(--soft); }
+.footer-about-copy h3 { margin: 0; font-size: 15px; font-weight: 750; color: var(--ink); }
+.footer-about-copy p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+.about-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 10px 16px; border-radius: 12px; background: #2659d3; color: #fff; text-decoration: none; font-size: 13px; font-weight: 750; white-space: nowrap; box-shadow: 0 6px 16px #2659d32e; transition: transform .16s ease, background-color .16s ease; }
+.about-btn:hover { background: #1e49b3; transform: translateY(-1px); }
+.about-btn .icon { width: 16px; height: 16px; }
+.footer-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 25px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.footer-meta a { text-decoration: none; color: var(--muted); }
+.footer-meta a:hover { color: var(--blue); text-decoration: underline; }
 .toast { position: fixed; z-index: 10; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 12px 18px; border-radius: 14px; background: var(--ink); color: var(--surface); max-width: calc(100% - 32px); font-size: 13px; text-align: center; box-shadow: var(--shadow); }
 @media (max-width: 600px) {
     .wrap { padding-left: 16px; padding-right: 16px; }
@@ -185,6 +209,10 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
     .schedule { padding: 17px; margin-top: 16px; }
     .download { padding: 17px; }
     .tools .secondary { flex: 1 1 auto; }
+    .footer-support { padding: 18px; }
+    .footer-about { padding: 16px 18px; }
+    .footer-meta { padding: 12px 18px; }
+    .review-btn, .about-btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; } }
 
@@ -205,7 +233,7 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
 .download-inline .store-copy strong { color: var(--ink); }
 .download-inline .store-arrow { margin-left: 0; margin-inline-start: auto; color: var(--muted); }
 .coming-soon { border-radius: 14px; }
-[dir="rtl"] .store-arrow, [dir="rtl"] .primary-launch .icon { transform: scaleX(-1); }
+[dir="rtl"] .store-arrow, [dir="rtl"] .primary-launch .icon, [dir="rtl"] .review-btn .launch-arrow, [dir="rtl"] .about-btn .icon { transform: scaleX(-1); }
 [dir="rtl"] .primary:hover .primary-launch { transform: translate(-1px, -1px); }
 [dir="rtl"] .day.today .day-name::after { margin-left: 0; margin-inline-start: 4px; }
 [dir="rtl"] .hero-art { transform: rotate(-5deg); }
@@ -239,6 +267,7 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
 <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5m0 4h.01"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.7-9.5-9A5.4 5.4 0 0 1 12 6.4a5.4 5.4 0 0 1 9.5 5.1c-2 4.3-9.5 9-9.5 9Z"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.14 12.62c.02 2.24 1.97 2.98 1.99 2.99-.02.05-.31 1.07-1.02 2.12-.61.91-1.25 1.82-2.25 1.84-.98.02-1.29-.58-2.41-.58-1.12 0-1.46.56-2.39.6-0.96.04-1.69-.97-2.31-1.87-1.26-1.83-2.23-5.17-.93-7.43.64-1.12 1.79-1.83 3.04-1.85.95-.02 1.84.64 2.41.64.57 0 1.63-.79 2.75-.67.47.02 1.8.19 2.65 1.43-.07.04-1.58.92-1.56 2.78Zm-1.93-5.94c.51-.62.85-1.49.75-2.35-.73.03-1.61.49-2.13 1.11-.47.54-.88 1.42-.77 2.26.81.06 1.64-.41 2.15-1.02Z"/></symbol>
 <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M6.4 7.2 4.7 4.3a.6.6 0 0 1 1-.6l1.8 3a10 10 0 0 1 9 0l1.8-3a.6.6 0 0 1 1 .6l-1.7 2.9A10 10 0 0 1 22 15H2a10 10 0 0 1 4.4-7.8Z"/><circle cx="7.6" cy="11.3" r="1" fill="#fff"/><circle cx="16.4" cy="11.3" r="1" fill="#fff"/></symbol>
@@ -332,7 +361,43 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
         </div>
     </div>
 </main>
-<footer class="wrap footer"><span><span data-i18n="powered">Powered by</span> <strong>My College Mate</strong></span><span data-i18n="built">Built for students.</span></footer>
+<footer class="wrap footer">
+    <div class="panel footer-card">
+        <section class="footer-support" aria-labelledby="footerSupportTitle">
+            <span class="footer-badge"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span data-i18n="footerBadge">Solo Student Project</span></span>
+            <h2 id="footerSupportTitle" data-i18n="footerTitle">Built by one student, for every student</h2>
+            <p class="footer-story" data-i18n="footerStory">My College Mate is crafted and maintained by a solo student developer to take the stress out of tracking classes and attendance. Keeping a solo app running takes huge effort—if it has saved you time this semester, please take 10 seconds to leave a 5-star review on the App Store or Google Play. Every single review keeps this project alive and helps other students discover it!</p>
+            <div class="footer-reviews">
+                <a class="review-btn" href="https://apps.apple.com/app/id6754844571?action=write-review" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon store-fill" aria-hidden="true"><use href="#i-apple"/></svg>
+                    <span data-i18n="rateAppStore">Rate 5★ on App Store</span>
+                    <span class="stars" aria-hidden="true">★★★★★</span>
+                    <svg class="icon launch-arrow" aria-hidden="true"><use href="#i-open"/></svg>
+                </a>
+                <a class="review-btn play" href="https://play.google.com/store/apps/details?id=com.sagar.mycollegemate" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon store-fill" aria-hidden="true"><use href="#i-android"/></svg>
+                    <span data-i18n="ratePlayStore">Rate 5★ on Google Play</span>
+                    <span class="stars" aria-hidden="true">★★★★★</span>
+                    <svg class="icon launch-arrow" aria-hidden="true"><use href="#i-open"/></svg>
+                </a>
+            </div>
+        </section>
+        <section class="footer-about" aria-labelledby="learnAboutUsTitle">
+            <div class="footer-about-copy">
+                <h3 id="learnAboutUsTitle" data-i18n="learnAboutUsTitle">Learn About Us</h3>
+                <p data-i18n="learnAboutUsDesc">Explore full app features, privacy details, and support on our main website.</p>
+            </div>
+            <a class="about-btn" href="https://sagar5426.github.io/My-College-Mate---App-Support/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="learnAboutUsBtn">Learn About Us</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>
+            </a>
+        </section>
+        <div class="footer-meta">
+            <span>© 2026 My College Mate</span>
+            <a href="mailto:sagarjangra880@gmail.com">sagarjangra880@gmail.com</a>
+        </div>
+    </div>
+</footer>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 const firebaseConfig = {
