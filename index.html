@@ -84,8 +84,22 @@ main { padding-top: 26px !important; padding-bottom: 16px !important; }
 h1 { margin: 0; font-size: clamp(30px, 5vw, 43px); font-weight: 780; letter-spacing: -1.5px; line-height: 1.12; }
 h1 span { color: #bbd9ff; }
 .hero .description { color: #e0eaff; max-width: 455px; margin: 13px 0 21px; font-size: 14px; }
-.primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 19px; min-height: 52px; border-radius: 14px; background: white; color: #204ab2; text-decoration: none; font-weight: 750; box-shadow: 0 6px 18px #10255c45; }
-.primary:hover { background: #edf3ff; }
+.primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 12px 16px; min-height: 60px; border-radius: 16px;
+    background: #fff; color: #1a43ab; text-decoration: none;
+    font-size: 16px; font-weight: 800; letter-spacing: -.2px; line-height: 1.25;
+    border: 1px solid #ffffffd9;
+    box-shadow: 0 12px 28px #0d205752, 0 2px 6px #0d205729;
+    transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+.primary:hover { background: #f2f6ff; transform: translateY(-2px); box-shadow: 0 16px 34px #0d205766, 0 4px 10px #0d205733; }
+.primary:active { transform: translateY(0); }
+.primary-logo { width: 32px; height: 32px; border-radius: 9px; object-fit: contain; background: #fff; border: 1px solid #e2e7f0; box-shadow: 0 2px 6px #172d7324; flex: none; }
+.primary-label { text-align: start; }
+.primary-launch { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: #e8efff; color: #1d46b0; flex: none; margin-inline-start: auto; transition: transform .18s ease, background-color .18s ease; }
+.primary-launch .icon { width: 18px; height: 18px; stroke-width: 2.2; }
+.primary:hover .primary-launch { background: #dbe6ff; transform: translate(1px, -1px); }
 .hero-actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 .hero .hint { margin: 11px 0 0; color: #e0eaff; font-size: 12px; }
 .coming-soon { margin: 0; font-size: 12px; color: #dbe8ff; background: #ffffff14; border: 1px solid #ffffff2a; border-radius: 999px; padding: 8px 12px; }
@@ -165,7 +179,7 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
     main { padding-top: 16px !important; }
     .hero { grid-template-columns: 1fr; padding: 25px 21px; border-radius: 23px; }
     .hero-art { display: none; }
-    .hero .primary { width: 100%; }
+    .hero .primary { width: 100%; justify-content: flex-start; padding: 12px 14px; }
     .hero-actions, .hero .hint { align-items: stretch; text-align: left; }
     .download-inline { grid-template-columns: 1fr; max-width: none; }
     .schedule { padding: 17px; margin-top: 16px; }
@@ -191,7 +205,8 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
 .download-inline .store-copy strong { color: var(--ink); }
 .download-inline .store-arrow { margin-left: 0; margin-inline-start: auto; color: var(--muted); }
 .coming-soon { border-radius: 14px; }
-[dir="rtl"] .store-arrow { transform: scaleX(-1); }
+[dir="rtl"] .store-arrow, [dir="rtl"] .primary-launch .icon { transform: scaleX(-1); }
+[dir="rtl"] .primary:hover .primary-launch { transform: translate(-1px, -1px); }
 [dir="rtl"] .day.today .day-name::after { margin-left: 0; margin-inline-start: 4px; }
 [dir="rtl"] .hero-art { transform: rotate(-5deg); }
 #jsonPreview { direction: ltr; text-align: left; }
@@ -263,7 +278,7 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
             <h1 id="heroTitle" data-i18n-headline="headline">Import your full timetable <span>in one tap.</span></h1>
             <p class="description" data-i18n="heroDesc">No manual entry. Add every subject, class time and room from this shared timetable to MyCollegeMate.</p>
             <div class="hero-actions">
-                <a id="openAppBtn" class="primary" href="#" hidden><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg><span data-i18n="openApp">Open in My College Mate</span></a>
+                <a id="openAppBtn" class="primary" href="#" hidden><img class="primary-logo" src="./college_hat.png" alt="" width="32" height="32"><span class="primary-label" data-i18n="openApp">Open Timetable in My College Mate</span><span class="primary-launch" aria-hidden="true"><svg class="icon"><use href="#i-open"/></svg></span></a>
                 <p class="hint" id="openHint" role="status">Open a shared timetable to import it into the app.</p>
                 <p class="coming-soon" data-i18n="iosSoon">Instant timetable import is coming soon on iOS.</p>
             </div>
