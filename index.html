@@ -97,8 +97,8 @@ h1 span { color: #bbd9ff; }
 .primary:active { transform: translateY(0); }
 .primary-logo { width: 32px; height: 32px; border-radius: 9px; object-fit: contain; background: #fff; border: 1px solid #e2e7f0; box-shadow: 0 2px 6px #172d7324; flex: none; }
 .primary-label { text-align: start; }
-.primary-launch { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: #e8efff; color: #1d46b0; flex: none; margin-inline-start: auto; transition: transform .18s ease, background-color .18s ease; }
-.primary-launch .icon { width: 18px; height: 18px; stroke-width: 2.2; }
+.primary-launch { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; background: #e8efff; color: #1d46b0; flex: none; margin-inline-start: auto; transition: transform .18s ease, background-color .18s ease; }
+.primary-launch .icon { width: 19px; height: 19px; stroke-width: 2; }
 .primary:hover .primary-launch { background: #dbe6ff; transform: translate(1px, -1px); }
 .hero-actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 .hero .hint { margin: 11px 0 0; color: #e0eaff; font-size: 12px; }
@@ -191,7 +191,7 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
 /* Localized header, downloads and bidirectional text */
 .language-picker { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--soft); min-width: 0; }
 .language-picker .icon { width: 17px; height: 17px; color: var(--muted); }
-.language-picker select { font: inherit; font-size: 13px; font-weight: 650; color: var(--ink); background: transparent; border: 0; cursor: pointer; max-width: 155px; min-height: 26px; }
+.language-picker select { font: inherit; font-size: 13px; font-weight: 650; color: var(--ink); background: transparent; border: 0; cursor: pointer; max-width: 240px; min-height: 26px; text-overflow: ellipsis; }
 .language-picker option { background: var(--surface); color: var(--ink); }
 .language-picker select:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .brand { min-width: 0; }
@@ -215,12 +215,12 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
     .download-inline .store-card { gap: 8px; padding: 10px; }
     .download-inline .store-badge { width: 32px; height: 32px; }
     .download-inline .store-arrow { display: none; }
-    .language-picker select { max-width: 115px; }
+    .language-picker select { max-width: 135px; }
     .brand { gap: 8px; }
     .brand strong { font-size: 16px; }
     .brand .logo { width: 38px; height: 38px; }
 }
-@media (max-width: 350px) { .download-inline { grid-template-columns: 1fr; } .language-picker select { max-width: 88px; } }
+@media (max-width: 350px) { .download-inline { grid-template-columns: 1fr; } .language-picker select { max-width: 100px; } }
 </style>
 <script src="./assets/js/language.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -229,7 +229,7 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
-<symbol id="i-open" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m9-1v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M18 14v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h4M15 3h6v6M11 13 21 3"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></symbol>
@@ -254,19 +254,19 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg>
             <select id="languageSelect" aria-label="Language" data-i18n-aria="language">
                 <option value="en">English</option>
-                <option value="hi">हिन्दी</option>
-                <option value="es">Español</option>
-                <option value="fr">Français</option>
-                <option value="de">Deutsch</option>
-                <option value="it">Italiano</option>
-                <option value="pt-BR">Português (Brasil)</option>
-                <option value="pt-PT">Português (Portugal)</option>
-                <option value="ja">日本語</option>
-                <option value="ko">한국어</option>
-                <option value="ru">Русский</option>
-                <option value="tr">Türkçe</option>
-                <option value="vi">Tiếng Việt</option>
-                <option value="ar">العربية</option>
+                <option value="hi">हिन्दी / Hindi</option>
+                <option value="es">Español / Spanish</option>
+                <option value="fr">Français / French</option>
+                <option value="de">Deutsch / German</option>
+                <option value="it">Italiano / Italian</option>
+                <option value="pt-BR">Português (Brasil) / Portuguese (Brazil)</option>
+                <option value="pt-PT">Português (Portugal) / Portuguese (Portugal)</option>
+                <option value="ja">日本語 / Japanese</option>
+                <option value="ko">한국어 / Korean</option>
+                <option value="ru">Русский / Russian</option>
+                <option value="tr">Türkçe / Turkish</option>
+                <option value="vi">Tiếng Việt / Vietnamese</option>
+                <option value="ar">العربية / Arabic</option>
             </select>
         </label>
     </div>
