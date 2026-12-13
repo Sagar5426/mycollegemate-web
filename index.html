@@ -83,7 +83,6 @@ main { padding-top: 26px !important; padding-bottom: 16px !important; }
 .eyebrow .icon { width: 16px; height: 16px; }
 h1 { margin: 0; font-size: clamp(30px, 5vw, 43px); font-weight: 780; letter-spacing: -1.5px; line-height: 1.12; }
 h1 span { color: #bbd9ff; }
-.hero .description { color: #e0eaff; max-width: 455px; margin: 13px 0 21px; font-size: 14px; }
 .primary {
     display: inline-flex; align-items: center; justify-content: center; gap: 12px;
     padding: 12px 16px; min-height: 60px; border-radius: 16px;
@@ -100,7 +99,7 @@ h1 span { color: #bbd9ff; }
 .primary-launch { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; background: #e8efff; color: #1d46b0; flex: none; margin-inline-start: auto; transition: transform .18s ease, background-color .18s ease; }
 .primary-launch .icon { width: 19px; height: 19px; stroke-width: 2; }
 .primary:hover .primary-launch { background: #dbe6ff; transform: translate(1px, -1px); }
-.hero-actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.hero-actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; margin-top: 20px; }
 .hero .hint { margin: 11px 0 0; color: #e0eaff; font-size: 12px; }
 .coming-soon { margin: 0; font-size: 12px; color: #dbe8ff; background: #ffffff14; border: 1px solid #ffffff2a; border-radius: 999px; padding: 8px 12px; }
 .download-inline { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 430px; }
@@ -126,7 +125,6 @@ h1 span { color: #bbd9ff; }
 .schedule { padding: 25px; margin-top: 22px; }
 .section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
 .section-head h2 { margin: 0; font-size: 23px; letter-spacing: -.7px; }
-.section-head p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
 .stats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
 .stat { display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 11px; border-radius: 9px; background: var(--soft); font-size: 12px; color: var(--muted); }
 .stat strong { color: var(--ink); font-size: 13px; }
@@ -186,13 +184,8 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
 @media (prefers-color-scheme: dark) { .review-btn.play .store-fill { color: #54d186; } }
 .review-btn .stars { color: #f59e0b; letter-spacing: 1px; font-size: 12px; }
 .review-btn .launch-arrow { width: 15px; height: 15px; color: var(--muted); margin-inline-start: 2px; }
-.footer-about { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 25px; border-top: 1px solid var(--line); background: var(--soft); }
-.footer-about-copy h3 { margin: 0; font-size: 15px; font-weight: 750; color: var(--ink); }
-.footer-about-copy p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
-.about-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 10px 16px; border-radius: 12px; background: #2659d3; color: #fff; text-decoration: none; font-size: 13px; font-weight: 750; white-space: nowrap; box-shadow: 0 6px 16px #2659d32e; transition: transform .16s ease, background-color .16s ease; }
-.about-btn:hover { background: #1e49b3; transform: translateY(-1px); }
-.about-btn .icon { width: 16px; height: 16px; }
 .footer-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 25px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
 .footer-meta a { text-decoration: none; color: var(--muted); }
 .footer-meta a:hover { color: var(--blue); text-decoration: underline; }
 .toast { position: fixed; z-index: 10; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 12px 18px; border-radius: 14px; background: var(--ink); color: var(--surface); max-width: calc(100% - 32px); font-size: 13px; text-align: center; box-shadow: var(--shadow); }
@@ -210,9 +203,8 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
     .download { padding: 17px; }
     .tools .secondary { flex: 1 1 auto; }
     .footer-support { padding: 18px; }
-    .footer-about { padding: 16px 18px; }
     .footer-meta { padding: 12px 18px; }
-    .review-btn, .about-btn { width: 100%; justify-content: center; }
+    .review-btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; } }
 
@@ -233,7 +225,7 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
 .download-inline .store-copy strong { color: var(--ink); }
 .download-inline .store-arrow { margin-left: 0; margin-inline-start: auto; color: var(--muted); }
 .coming-soon { border-radius: 14px; }
-[dir="rtl"] .store-arrow, [dir="rtl"] .primary-launch .icon, [dir="rtl"] .review-btn .launch-arrow, [dir="rtl"] .about-btn .icon { transform: scaleX(-1); }
+[dir="rtl"] .store-arrow, [dir="rtl"] .primary-launch .icon, [dir="rtl"] .review-btn .launch-arrow { transform: scaleX(-1); }
 [dir="rtl"] .primary:hover .primary-launch { transform: translate(-1px, -1px); }
 [dir="rtl"] .day.today .day-name::after { margin-left: 0; margin-inline-start: 4px; }
 [dir="rtl"] .hero-art { transform: rotate(-5deg); }
@@ -305,7 +297,6 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
         <div>
             <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="eyebrow">Instant timetable import</span></p>
             <h1 id="heroTitle" data-i18n-headline="headline">Import your full timetable <span>in one tap.</span></h1>
-            <p class="description" data-i18n="heroDesc">No manual entry. Add every subject, class time and room from this shared timetable to MyCollegeMate.</p>
             <div class="hero-actions">
                 <a id="openAppBtn" class="primary" href="#" hidden><img class="primary-logo" src="./college_hat.png" alt="" width="32" height="32"><span class="primary-label" data-i18n="openApp">Open Timetable in My College Mate</span><span class="primary-launch" aria-hidden="true"><svg class="icon"><use href="#i-open"/></svg></span></a>
                 <p class="hint" id="openHint" role="status">Open a shared timetable to import it into the app.</p>
@@ -343,7 +334,7 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
     </section>
     <div id="contentArea" hidden>
         <section class="panel schedule" aria-label="Shared timetable" data-i18n-aria="schedule">
-            <div class="section-head"><div><h2 data-i18n="schedule">College class schedule</h2><p data-i18n="scheduleDesc">Choose a day to see its classes, or view the entire week.</p></div><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+            <div class="section-head"><h2 data-i18n="schedule">College class schedule</h2><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div>
             <div class="stats">
                 <span class="stat"><strong id="subjectTotal">0</strong> <span data-i18n="subjects">Subjects</span></span>
                 <span class="stat"><strong id="classTotal">0</strong> <span data-i18n="weeklyClasses">Weekly classes</span></span>
@@ -366,7 +357,7 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
         <section class="footer-support" aria-labelledby="footerSupportTitle">
             <span class="footer-badge"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span data-i18n="footerBadge">Solo Student Project</span></span>
             <h2 id="footerSupportTitle" data-i18n="footerTitle">Built by one student, for every student</h2>
-            <p class="footer-story" data-i18n="footerStory">My College Mate is crafted and maintained by a solo student developer to take the stress out of tracking classes and attendance. Keeping a solo app running takes huge effort—if it has saved you time this semester, please take 10 seconds to leave a 5-star review on the App Store or Google Play. Every single review keeps this project alive and helps other students discover it!</p>
+            <p class="footer-story" data-i18n="footerStory">If this app makes your student life, a little easier, a quick rating would mean a lot to me</p>
             <div class="footer-reviews">
                 <a class="review-btn" href="https://apps.apple.com/app/id6754844571?action=write-review" target="_blank" rel="noopener noreferrer">
                     <svg class="icon store-fill" aria-hidden="true"><use href="#i-apple"/></svg>
@@ -382,19 +373,12 @@ pre { padding: 12px; border-radius: 12px; background: var(--soft); max-height: 2
                 </a>
             </div>
         </section>
-        <section class="footer-about" aria-labelledby="learnAboutUsTitle">
-            <div class="footer-about-copy">
-                <h3 id="learnAboutUsTitle" data-i18n="learnAboutUsTitle">Learn About Us</h3>
-                <p data-i18n="learnAboutUsDesc">Explore full app features, privacy details, and support on our main website.</p>
-            </div>
-            <a class="about-btn" href="https://sagar5426.github.io/My-College-Mate---App-Support/" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="learnAboutUsBtn">Learn About Us</span>
-                <svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>
-            </a>
-        </section>
         <div class="footer-meta">
             <span>© 2026 My College Mate</span>
-            <a href="mailto:sagarjangra880@gmail.com">sagarjangra880@gmail.com</a>
+            <div class="footer-links">
+                <a href="https://sagar5426.github.io/My-College-Mate---App-Support/" target="_blank" rel="noopener noreferrer" data-i18n="aboutUs">About Us</a>
+                <a href="mailto:mycollegemate.developer@gmail.com">mycollegemate.developer@gmail.com</a>
+            </div>
         </div>
     </div>
 </footer>
