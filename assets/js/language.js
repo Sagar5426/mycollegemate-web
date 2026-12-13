@@ -59,7 +59,7 @@
   "notOpened": "If the app did not open, install or update it using the store links below and try again.",
   "unavailable": "N/A"
 };
-    const supported = ['en','hi','es','fr','de','it','pt-BR','pt-PT','ja','ko','ru','tr','vi','ar'];
+    const supported = ['en','hi','es','fr','de','it','pt-BR','pt-PT','ja','ko','ru','tr','vi','id','ar'];
     const cache = new Map(); // English JSON is loaded too; EN is the offline fallback.
     const storageKey = 'mcm-language';
     let locale = 'en', strings = EN, generation = 0;
@@ -72,6 +72,7 @@
         if (exact) return exact;
         const base = tag.split('-')[0];
         if (base === 'pt') return tag === 'pt-pt' ? 'pt-PT' : 'pt-BR';
+        if (base === 'in') return 'id';
         return supported.includes(base) ? base : null;
     }
 
